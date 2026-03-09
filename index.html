@@ -1,125 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project1 | Modern Web Experience</title>
-    <meta name="description" content="A premium, glassmorphic landing page template.">
-    
+    <title>SHERLOG.OS | Admin Dashboard</title>
+    <meta name="description" content="Professional data monitoring interface - MVP Submission">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
 
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">Project<span>1</span></a>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="logo">SHERLOG<span>.OS</span></span>
+                <button id="close-sidebar" class="mobile-only">✕</button>
+            </div>
             <ul class="nav-links">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#" class="btn btn-outline">Sign In</a></li>
+                <li class="active"><a href="#dashboard">Overview</a></li>
+                <li><a href="#stats">Analytics</a></li>
+                <li><a href="#history">Audit Logs</a></li>
             </ul>
-        </div>
-    </nav>
-
-    <main>
-        <section class="hero" id="home">
-            <div class="hero-content reveal">
-                <h1>Welcome to the Future of <br><span class="gradient-text">Web Experience</span></h1>
-                <p>A highly premium, glassmorphism template built for dynamic interactions and aesthetic excellence.</p>
-                <div class="hero-cta">
-                    <a href="#features" class="btn btn-primary">Get Started</a>
-                    <a href="#" class="btn btn-secondary">Learn More</a>
+            <div class="sidebar-footer">
+                <div class="status-badge">
+                    <span class="pulse-dot"></span>
+                    SYNC: ACTIVE
                 </div>
             </div>
-            
-            <div class="hero-visual reveal delay-1">
-                <div class="glass-card main-card">
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button id="open-sidebar" class="mobile-only">☰</button>
+                <div class="header-text">
+                    <h1>System Dashboard</h1>
+                    <p class="description">Consolidated view of system performance and data synchronization status.</p>
+                </div>
+                <div class="header-actions">
+                    <button id="refresh-btn" class="btn btn-primary">Refresh Data</button>
+                </div>
+            </header>
+
+            <!-- Loading State -->
+            <div id="loading-overlay" class="state-overlay hidden">
+                <div class="loader"></div>
+                <p>Updating dataset...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-message" class="state-message error hidden">
+                <p id="error-text">⚠️ Service unavailable. System is at peak capacity or connection lost.</p>
+            </div>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="card kpi-card">
+                    <div class="card-label">Total Records <span class="badge-demo">Demo</span></div>
+                    <div class="card-value" id="kpi-total">0</div>
+                    <div class="card-footer">Last 24 hours</div>
+                </div>
+                <div class="card kpi-card">
+                    <div class="card-label">Refresh Time <span class="badge-demo">Demo</span></div>
+                    <div class="card-value" id="kpi-load">0 ms</div>
+                    <div class="card-footer" id="kpi-load-trend">Stable</div>
+                </div>
+                <div class="card kpi-card">
+                    <div class="card-label">Top Category <span class="badge-demo">Demo</span></div>
+                    <div class="card-value small" id="kpi-category">N/A</div>
+                    <div class="card-footer">Most active module</div>
+                </div>
+            </section>
+
+            <!-- Chart & Health -->
+            <section class="visuals-grid">
+                <div class="card chart-area">
                     <div class="card-header">
-                        <div class="dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
+                        <h3>Volume Trend</h3>
+                        <span class="badge-demo">Demo Data</span>
                     </div>
-                    <div class="card-body">
-                        <div class="chart-mockup">
-                            <div class="bar" style="height: 40%"></div>
-                            <div class="bar" style="height: 70%"></div>
-                            <div class="bar" style="height: 50%"></div>
-                            <div class="bar" style="height: 90%"></div>
-                            <div class="bar" style="height: 60%"></div>
-                        </div>
+                    <div class="chart-box" id="chart-bars">
+                        <!-- Bars via JS -->
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section class="features" id="features">
-            <h2 class="section-title reveal">Stunning <span class="gradient-text">Features</span></h2>
-            <div class="features-grid">
-                
-                <div class="feature-card glass-card reveal delay-1">
-                    <div class="icon-wrapper">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <div class="card status-list">
+                    <div class="card-header">
+                        <h3>Module Status</h3>
                     </div>
-                    <h3>Elegant Design</h3>
-                    <p>Crafted with visual excellence in mind, using carefully selected color palettes and modern typography.</p>
+                    <ul id="module-status-container">
+                        <!-- Items via JS -->
+                    </ul>
                 </div>
+            </section>
 
-                <div class="feature-card glass-card reveal delay-2">
-                    <div class="icon-wrapper">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-                    </div>
-                    <h3>Micro-Animations</h3>
-                    <p>Fluid transitions and dynamic hover states bring the entire interface to life.</p>
+            <!-- Data Table -->
+            <section class="table-area card">
+                <div class="card-header">
+                    <h3>Recent Operations</h3>
+                    <div class="last-refresh">Last update: <span id="last-refresh-time">Never</span></div>
                 </div>
-
-                <div class="feature-card glass-card reveal delay-3">
-                    <div class="icon-wrapper">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-                    </div>
-                    <h3>Peak Performance</h3>
-                    <p>Optimized vanilla structure that ensures blazing fast load times.</p>
+                <div class="table-container">
+                    <table id="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Timestamp</th>
+                                <th>Component</th>
+                                <th>Metric</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Rows via JS -->
+                        </tbody>
+                    </table>
                 </div>
-            </div>
-        </section>
-        
-        <section class="cta-section" id="contact">
-            <div class="glass-card cta-card reveal">
-                <h2>Ready to transform your project?</h2>
-                <p>Join thousands of users experiencing the premium difference.</p>
-                <form class="cta-form">
-                    <input type="email" placeholder="Enter your email" required>
-                    <button type="submit" class="btn btn-primary">Subscribe</button>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-content glass-card">
-            <div class="footer-logo">Project<span>1</span></div>
-            <p>&copy; 2026 Project1. All rights reserved.</p>
-            <div class="social-links">
-                <a href="#">Twitter</a>
-                <a href="#">GitHub</a>
-                <a href="#">Dribbble</a>
-            </div>
-        </div>
-    </footer>
+                <!-- Empty State -->
+                <div id="empty-state" class="state-message hidden">
+                    <p>No records found in current batch.</p>
+                </div>
+            </section>
+        </main>
+    </div>
 
     <script src="app.js"></script>
 </body>
+
 </html>

@@ -1,0 +1,63 @@
+Trajectory ID: c15e8892-1134-431d-81e9-e7fa7bf1c430
+Error: HTTP 503 Service Unavailable
+Sherlog: 
+TraceID: 0xf48262905aee28cf
+Headers: {
+    "Alt-Svc": [
+        "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+    ],
+    "Content-Length": [
+        "514"
+    ],
+    "Content-Type": [
+        "text/event-stream"
+    ],
+    "Date": [
+        "Mon, 09 Mar 2026 07:43:50 GMT"
+    ],
+    "Server": [
+        "ESF"
+    ],
+    "Server-Timing": [
+        "gfet4t7; dur=259"
+    ],
+    "Vary": [
+        "Origin",
+        "X-Origin",
+        "Referer"
+    ],
+    "X-Cloudaicompanion-Trace-Id": [
+        "f48262905aee28cf"
+    ],
+    "X-Content-Type-Options": [
+        "nosniff"
+    ],
+    "X-Frame-Options": [
+        "SAMEORIGIN"
+    ],
+    "X-Xss-Protection": [
+        "0"
+    ]
+}
+
+{
+    "error": {
+        "code": 503,
+        "details": [
+            {
+                "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+                "domain": "cloudcode-pa.googleapis.com",
+                "metadata": {
+                    "model": "gemini-3-flash"
+                },
+                "reason": "MODEL_CAPACITY_EXHAUSTED"
+            },
+            {
+                "@type": "type.googleapis.com/google.rpc.RetryInfo",
+                "retryDelay": "9s"
+            }
+        ],
+        "message": "No capacity available for model gemini-3-flash on the server",
+        "status": "UNAVAILABLE"
+    }
+}

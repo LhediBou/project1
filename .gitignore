@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Project-specific internal files
+*.log
+*.bak
+athena.bat
+# (Keep sherlog.ps1 if it's part of the demo, but exclude athena.bat if it's too internal)
