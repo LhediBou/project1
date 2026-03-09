@@ -1,4 +1,5 @@
 # SHERLOG.OS | Submission Package
+> A lightweight command dashboard MVP for visualizing operational records with KPIs, trends, and recent activity.
 
 ## 📝 Project Status
 Project1 has been finalized as a grounded demo MVP and verified for public deployment and submission. It demonstrates a professional system monitoring dashboard with unified tracking for records, refresh performance, and module status.

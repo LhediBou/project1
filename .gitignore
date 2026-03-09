@@ -6,5 +6,4 @@ Thumbs.db
 # Project-specific internal files
 *.log
 *.bak
-athena.bat
-# (Keep sherlog.ps1 if it's part of the demo, but exclude athena.bat if it's too internal)
+# Keeping sherlog.ps1 and athena.bat as part of the demo CLI setup
